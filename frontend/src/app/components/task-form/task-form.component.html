@@ -1,0 +1,84 @@
+<div class="container">
+  <div class="form-page">
+
+    <!-- Header -->
+    <div class="form-header">
+      <a routerLink="/tarefas" class="btn btn-secondary btn-sm">← Voltar</a>
+      <h1 class="page-title">
+        {{ isEditing ? '✏️ Editar Tarefa' : '＋ Nova Tarefa' }}
+      </h1>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="spinner"></div>
+
+    <!-- Form card -->
+    <div *ngIf="!loading" class="form-card">
+
+      <!-- Error / Success -->
+      <div *ngIf="error" class="alert alert-error">⚠️ {{ error }}</div>
+      <div *ngIf="successMessage" class="alert alert-success">✅ {{ successMessage }}</div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Título -->
+        <div class="form-group">
+          <label for="titulo">Título <span class="required">*</span></label>
+          <input
+            id="titulo"
+            type="text"
+            formControlName="titulo"
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('titulo')"
+            placeholder="Ex: Estudar Angular"
+          />
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('titulo')">
+            <span *ngIf="form.get('titulo')?.errors?.['required']">O título é obrigatório.</span>
+            <span *ngIf="form.get('titulo')?.errors?.['maxlength']">Máximo 200 caracteres.</span>
+          </div>
+        </div>
+
+        <!-- Descrição -->
+        <div class="form-group">
+          <label for="descricao">Descrição</label>
+          <textarea
+            id="descricao"
+            formControlName="descricao"
+            class="form-control"
+            placeholder="Descreva a tarefa (opcional)..."
+          ></textarea>
+        </div>
+
+        <!-- Status -->
+        <div class="form-group">
+          <label for="status">Status <span class="required">*</span></label>
+          <select
+            id="status"
+            formControlName="status"
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('status')"
+          >
+            <option value="Pendente">⏳ Pendente</option>
+            <option value="Concluída">✅ Concluída</option>
+          </select>
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('status')">
+            O status é obrigatório.
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <a routerLink="/tarefas" class="btn btn-secondary">Cancelar</a>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="submitting"
+          >
+            {{ submitting ? 'Salvando...' : (isEditing ? 'Salvar Alterações' : 'Criar Tarefa') }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

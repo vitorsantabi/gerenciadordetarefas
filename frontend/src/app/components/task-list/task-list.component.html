@@ -1,0 +1,61 @@
+<div class="container">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <h1 class="page-title">Minhas Tarefas</h1>
+      <p class="page-subtitle">
+        {{ tarefas.length }} tarefa(s) no total &nbsp;·&nbsp;
+        <span class="stat-pendente">{{ countPendente }} pendente(s)</span> &nbsp;·&nbsp;
+        <span class="stat-concluida">{{ countConcluida }} concluída(s)</span>
+      </p>
+    </div>
+    <a routerLink="/tarefas/nova" class="btn btn-primary">
+      ＋ Nova Tarefa
+    </a>
+  </div>
+
+  <!-- Alerts -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    ✅ {{ successMessage }}
+  </div>
+  <div *ngIf="error" class="alert alert-error">
+    ⚠️ {{ error }}
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <button
+      *ngFor="let f of filters"
+      class="filter-btn"
+      [class.active]="activeFilter === f"
+      (click)="setFilter(f)"
+    >
+      {{ f }}
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="spinner"></div>
+
+  <!-- Task Grid -->
+  <div *ngIf="!loading" class="task-grid">
+    <app-task-card
+      *ngFor="let tarefa of filteredTarefas"
+      [tarefa]="tarefa"
+      (delete)="onDelete($event)"
+    />
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && filteredTarefas.length === 0" class="empty-state">
+    <div class="empty-icon">📋</div>
+    <h3>Nenhuma tarefa encontrada</h3>
+    <p *ngIf="activeFilter !== 'Todas'">Não há tarefas com status "{{ activeFilter }}".</p>
+    <p *ngIf="activeFilter === 'Todas'">Comece criando sua primeira tarefa!</p>
+    <a routerLink="/tarefas/nova" class="btn btn-primary" style="margin-top: 1.25rem;">
+      ＋ Criar Tarefa
+    </a>
+  </div>
+
+</div>

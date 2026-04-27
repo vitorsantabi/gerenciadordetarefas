@@ -1,0 +1,33 @@
+<article class="task-card">
+  <div class="card-header">
+    <span
+      class="badge"
+      [class.badge-pendente]="tarefa.status === 'Pendente'"
+      [class.badge-concluida]="tarefa.status === 'Concluída'"
+    >
+      {{ tarefa.status === 'Pendente' ? '⏳' : '✅' }}
+      {{ tarefa.status }}
+    </span>
+    <span class="card-date">{{ formatDate(tarefa.dataCriacao) }}</span>
+  </div>
+
+  <h3 class="card-title">{{ tarefa.titulo }}</h3>
+
+  <p class="card-desc" *ngIf="tarefa.descricao">{{ tarefa.descricao }}</p>
+  <p class="card-desc empty-desc" *ngIf="!tarefa.descricao">Sem descrição.</p>
+
+  <div class="card-actions">
+    <a
+      [routerLink]="['/tarefas/editar', tarefa.id]"
+      class="btn btn-secondary btn-sm"
+    >
+      ✏️ Editar
+    </a>
+    <button
+      class="btn btn-danger btn-sm"
+      (click)="onDelete()"
+    >
+      🗑️ Excluir
+    </button>
+  </div>
+</article>
